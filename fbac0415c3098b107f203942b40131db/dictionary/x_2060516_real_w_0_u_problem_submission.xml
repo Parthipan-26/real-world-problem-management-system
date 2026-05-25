@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="f17f4c59c3098b107f203942b4013124" label="Problem Submission" max_length="40" name="x_2060516_real_w_0_u_problem_submission" type="collection">
+        <element label="Title" max_length="40" name="title" type="string"/>
+        <element label="Description" max_length="40" name="description" type="html"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Problem ID" max_length="40" name="problem_id" type="string"/>
+        <element label="Submitted by" max_length="32" name="submitted_by" reference="sys_user" type="reference"/>
+        <element choice="1" label="Priority" max_length="40" name="priority" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="High" sequence="2" value="high"/>
+                <element inactive_on_update="false" label="Medium" sequence="1" value="medium"/>
+                <element inactive_on_update="false" label="Low" sequence="0" value="low"/>
+                <element inactive_on_update="false" label="Critical" sequence="3" value="critical"/>
+            </choice>
+        </element>
+        <element label="Created Date" max_length="40" name="created_date" type="glide_date_time"/>
+        <element choice="3" label="Category" max_length="40" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Plumbing" sequence="1" value="plumbing"/>
+                <element inactive_on_update="false" label="Electrical" sequence="0" value="electrical"/>
+                <element inactive_on_update="false" label="Hardware" sequence="3" value="hardware"/>
+                <element inactive_on_update="false" label="Others" sequence="5" value="others"/>
+                <element inactive_on_update="false" label="Infrastructure" sequence="4" value="infrastructure"/>
+                <element inactive_on_update="false" label="Software" sequence="2" value="software"/>
+            </choice>
+        </element>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Assigned" sequence="3" value="assigned"/>
+                <element inactive_on_update="false" label="Under Review" sequence="1" value="under_review"/>
+                <element inactive_on_update="false" label="Completed" sequence="5" value="completed"/>
+                <element inactive_on_update="false" label="Rejected" sequence="6" value="rejected"/>
+                <element inactive_on_update="false" label="New" sequence="0" value="new"/>
+                <element inactive_on_update="false" label="In Progress" sequence="4" value="in_progress"/>
+                <element inactive_on_update="false" label="Approved" sequence="2" value="approved"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="submitted_by"/>
+        </index>
+    </element>
+</database>
